@@ -1,0 +1,105 @@
+<div class="relative overflow-hidden bg-white">
+  <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32">
+    <div
+      class="absolute top-0 right-0 -translate-y-12 translate-x-12 blur-3xl opacity-20 pointer-events-none"
+    >
+      <div
+        class="aspect-[1108/632] w-[69.25rem] bg-gradient-to-r from-[#4f46e5] to-[#80caff]"
+      ></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center">
+        <span
+          class="inline-flex items-center rounded-full px-3 py-1 text-sm font-bold leading-6 text-blue-600 ring-1 ring-inset ring-blue-600/20 mb-6"
+        >
+          Facultad de Ingeniería - UASLP
+        </span>
+        <h1 class="text-5xl md:text-7xl font-black text-gray-900 tracking-tighter mb-6">
+          Donde el código cobra <br />
+          <span class="text-blue-600">vida y metal.</span>
+        </h1>
+        <p class="mt-6 text-lg leading-8 text-gray-600 max-w-2xl mx-auto font-medium">
+          La plataforma integral para la gestión, registro y seguimiento en tiempo real de las
+          competencias de robótica más importantes de la universidad.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="w-full sm:w-56">
+            <app-ui-button label="Inscribir mi Robot" routerLink="/register"></app-ui-button>
+          </div>
+          <a
+            routerLink="/results"
+            class="text-sm font-black leading-6 text-gray-900 hover:text-blue-600 transition-colors"
+          >
+            Ver Resultados en Vivo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 py-24 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Categorías de Competencia</h2>
+        <p class="text-gray-500 mt-2 font-medium">
+          Diseñadas para poner a prueba tus habilidades de hardware y software.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          *ngFor="let cat of categorias"
+          class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300"
+        >
+          <div
+            [class]="
+              cat.color +
+              ' w-12 h-12 rounded-2xl flex items-center justify-center p-2 shadow-lg mb-6'
+            "
+          >
+            <img [src]="cat.icono" [alt]="'Icono de ' + cat.nombre" class="w-full h-full object-contain" />
+          </div>
+          <h3 class="text-xl font-black text-gray-900 mb-3">{{ cat.nombre }}</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-6 font-medium">{{ cat.desc }}</p>
+          <a
+            href="#"
+            class="text-blue-600 text-xs font-black uppercase tracking-widest hover:underline"
+            >Leer Lineamientos</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12"
+    >
+      <div class="flex-1">
+        <h2 class="text-3xl font-black text-gray-900 mb-6">
+          Una plataforma nacional, <br />
+          nacida en la facultad.
+        </h2>
+        <p class="text-gray-600 font-medium mb-4">
+          Buscamos estandarizar los torneos de mini sumo y seguidores de línea, permitiendo una
+          identificación única de competidores y sus robots.
+        </p>
+        <p class="text-gray-600 font-medium">
+          Desde torneos locales para la materia de Robótica hasta competencias nacionales a gran
+          escala.
+        </p>
+      </div>
+      <div
+        class="flex-1 w-full bg-blue-600 aspect-video rounded-3xl shadow-2xl flex items-center justify-center text-6xl"
+      >
+        <img
+          src="assets/image-not-found.svg"
+          alt="Imagen no disponible"
+          class="w-24 h-24 object-contain"
+        />
+      </div>
+    </div>
+  </section>
+</div>

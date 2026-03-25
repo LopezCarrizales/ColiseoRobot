@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen no encontrada</title>
+  <desc id="desc">Icono que indica que la imagen no esta disponible</desc>
+  <rect width="320" height="240" fill="#f9fafb"/>
+  <rect x="28" y="24" width="264" height="192" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="4"/>
+  <path d="M60 184l54-56 38 34 36-30 72 52" fill="none" stroke="#9ca3af" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="112" cy="88" r="16" fill="#d97706"/>
+  <path d="M206 78l44 44M250 78l-44 44" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+</svg>

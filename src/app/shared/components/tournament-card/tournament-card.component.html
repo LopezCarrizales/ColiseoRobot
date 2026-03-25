@@ -1,0 +1,52 @@
+@if (tournament) {
+  <div
+    class="card-robotica border-t-4 border-[var(--color-primario)] p-6 flex flex-col h-full bg-white"
+  >
+    <header class="flex justify-between items-start mb-4">
+      <span
+        class="text-[var(--color-primario)] font-black text-[10px] uppercase tracking-widest bg-[var(--color-primario-light)] px-2 py-1 rounded"
+      >
+        {{ tournament.categoria }}
+      </span>
+      <span class="text-gray-400 font-mono text-[9px]">{{ tournament.id }}</span>
+    </header>
+
+    <div class="flex-1">
+      <h3 class="text-xl font-black text-[var(--text-principal)] leading-tight mb-2">
+        {{ tournament.nombre }}
+      </h3>
+
+      <div class="space-y-2 mb-6">
+        <p class="text-[11px] font-bold text-gray-500 uppercase flex items-center gap-2">
+          <img
+            src="assets/image-not-found.svg"
+            alt="Icono de ubicacion"
+            class="w-4 h-4 object-contain"
+          />
+          {{ tournament.instalaciones }}
+        </p>
+        <p class="text-[11px] font-bold text-gray-500 uppercase flex items-center gap-2">
+          <img src="assets/image-not-found.svg" alt="Icono de fecha" class="w-4 h-4 object-contain" />
+          {{ tournament.fecha | date: 'dd/MM/yyyy' }}
+        </p>
+      </div>
+    </div>
+
+    <footer class="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
+      <div class="flex flex-col">
+        <span class="text-[9px] font-black text-gray-400 uppercase">Inscritos</span>
+        <span class="text-sm font-black text-[var(--text-principal)]">
+          {{ tournament.inscritos }} / {{ tournament.cupoMaximo }}
+        </span>
+      </div>
+
+      <button
+        class="btn-primario px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-tighter"
+      >
+        Ver Convocatoria
+      </button>
+    </footer>
+  </div>
+} @else {
+  <div class="animate-pulse bg-gray-100 h-64 rounded-[var(--radio-md)]"></div>
+}

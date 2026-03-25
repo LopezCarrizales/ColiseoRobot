@@ -1,3 +1,297 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
 
-@import "tailwindcss";
+@tailwind utilities;
+
+:root {
+  --color-primario: #ba0c2f;
+  --color-primario-hover: #960a26;
+  --color-primario-light: #f8e7ea;
+
+  --color-blanco: #ffffff;
+  --color-fondo: #f9fafb;
+  --color-borde: #e5e7eb;
+
+  --text-principal: #111827;
+  --text-secundario: #4b5563;
+  --text-mutado: #9ca3af;
+
+  --color-exito: #059669;
+  --color-error: #dc2626;
+  --color-alerta: #d97706;
+  --color-info: #2563eb;
+
+  --color-exito-soft: #ecfdf5;
+  --color-error-soft: #fef2f2;
+  --color-alerta-soft: #fffbeb;
+  --color-info-soft: #eff6ff;
+
+  --radio-sm: 0.5rem;
+  --radio-md: 0.75rem;
+  --radio-lg: 1.5rem;
+
+  --sombra-suave: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --sombra-fuerte: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  --fuente-principal: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-fondo)] text-[var(--text-principal)];
+    font-family: var(--fuente-principal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-black tracking-tighter text-[var(--text-principal)];
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+}
+
+@layer components {
+  .btn-primario {
+    @apply bg-[var(--color-primario)] text-white hover:bg-[var(--color-primario-hover)] 
+           transition-all duration-200 shadow-md active:scale-95 disabled:opacity-50;
+  }
+
+  .card-robotica {
+    @apply bg-[var(--color-blanco)] border border-[var(--color-borde)] 
+           rounded-[var(--radio-lg)] shadow-[var(--sombra-suave)] 
+           hover:shadow-[var(--sombra-fuerte)] transition-shadow duration-300;
+  }
+}
+
+@layer utilities {
+  .bg-white {
+    background-color: var(--color-blanco) !important;
+  }
+
+  .bg-gray-50 {
+    background-color: var(--color-fondo) !important;
+  }
+
+  .bg-gray-100,
+  .bg-gray-200,
+  .bg-gray-300 {
+    background-color: var(--color-borde) !important;
+  }
+
+  .bg-gray-900,
+  .bg-gray-800 {
+    background-color: var(--text-principal) !important;
+  }
+
+  .text-gray-900,
+  .text-gray-800 {
+    color: var(--text-principal) !important;
+  }
+
+  .text-gray-700,
+  .text-gray-600,
+  .text-gray-500 {
+    color: var(--text-secundario) !important;
+  }
+
+  .text-gray-400,
+  .text-gray-300 {
+    color: var(--text-mutado) !important;
+  }
+
+  .border-gray-50,
+  .border-gray-100,
+  .border-gray-200,
+  .border-gray-300,
+  .border-gray-800 {
+    border-color: var(--color-borde) !important;
+  }
+
+  .divide-gray-50 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--color-borde) !important;
+  }
+
+  .text-blue-800,
+  .text-blue-700,
+  .text-blue-600,
+  .text-blue-500,
+  .text-blue-400,
+  .text-blue-300 {
+    color: var(--color-primario) !important;
+  }
+
+  .bg-blue-800,
+  .bg-blue-700,
+  .bg-blue-600,
+  .bg-blue-500 {
+    background-color: var(--color-primario) !important;
+  }
+
+  .bg-blue-200,
+  .bg-blue-100,
+  .bg-blue-50 {
+    background-color: var(--color-primario-light) !important;
+  }
+
+  .border-blue-600,
+  .border-blue-500 {
+    border-color: var(--color-primario) !important;
+  }
+
+  .border-blue-200,
+  .border-blue-100 {
+    border-color: var(--color-primario-light) !important;
+  }
+
+  .ring-blue-600\/20 {
+    --tw-ring-color: color-mix(in srgb, var(--color-primario) 20%, transparent) !important;
+  }
+
+  .hover\:text-blue-800:hover,
+  .hover\:text-blue-600:hover,
+  .hover\:text-blue-500:hover {
+    color: var(--color-primario-hover) !important;
+  }
+
+  .hover\:bg-blue-700:hover,
+  .hover\:bg-blue-600:hover {
+    background-color: var(--color-primario-hover) !important;
+    color: var(--color-blanco) !important;
+  }
+
+  .hover\:bg-blue-50:hover {
+    background-color: var(--color-primario-light) !important;
+  }
+
+  .focus\:border-blue-500:focus,
+  .focus\:ring-blue-500:focus {
+    border-color: var(--color-primario) !important;
+    --tw-ring-color: color-mix(in srgb, var(--color-primario) 30%, transparent) !important;
+  }
+
+  .bg-green-600,
+  .bg-green-500 {
+    background-color: var(--color-exito) !important;
+  }
+
+  .bg-green-100,
+  .bg-green-50 {
+    background-color: var(--color-exito-soft) !important;
+  }
+
+  .text-green-700,
+  .text-green-600,
+  .text-green-500 {
+    color: var(--color-exito) !important;
+  }
+
+  .border-green-200,
+  .hover\:border-green-200:hover {
+    border-color: var(--color-exito) !important;
+  }
+
+  .bg-red-600,
+  .bg-red-500 {
+    background-color: var(--color-error) !important;
+  }
+
+  .bg-red-100,
+  .bg-red-50 {
+    background-color: var(--color-error-soft) !important;
+  }
+
+  .text-red-700,
+  .text-red-600,
+  .text-red-500,
+  .text-red-400 {
+    color: var(--color-error) !important;
+  }
+
+  .border-red-400,
+  .border-red-200,
+  .hover\:border-red-200:hover {
+    border-color: var(--color-error) !important;
+  }
+
+  .bg-amber-500,
+  .bg-amber-400 {
+    background-color: var(--color-alerta) !important;
+  }
+
+  .bg-amber-100 {
+    background-color: var(--color-alerta-soft) !important;
+  }
+
+  .text-amber-700,
+  .text-amber-600,
+  .text-amber-500,
+  .text-amber-400,
+  .text-amber-300 {
+    color: var(--color-alerta) !important;
+  }
+
+  .border-amber-400,
+  .border-orange-100 {
+    border-color: var(--color-alerta) !important;
+  }
+
+  .bg-orange-50,
+  .bg-orange-100 {
+    background-color: var(--color-alerta-soft) !important;
+  }
+
+  .text-orange-700,
+  .text-orange-600,
+  .text-orange-500,
+  .text-orange-400 {
+    color: var(--color-alerta) !important;
+  }
+
+  .bg-purple-600,
+  .bg-purple-500 {
+    background-color: var(--color-info) !important;
+  }
+
+  .bg-purple-100 {
+    background-color: var(--color-info-soft) !important;
+  }
+
+  .text-purple-700,
+  .text-purple-600,
+  .text-purple-500,
+  .text-purple-400 {
+    color: var(--color-info) !important;
+  }
+
+  .hover\:text-gray-900:hover,
+  .hover\:text-gray-800:hover,
+  .hover\:text-gray-700:hover,
+  .group-hover\:text-gray-900 {
+    color: var(--text-principal) !important;
+  }
+
+  .hover\:bg-gray-800:hover,
+  .hover\:bg-black:hover {
+    background-color: var(--text-principal) !important;
+  }
+
+  .hover\:bg-gray-50:hover {
+    background-color: var(--color-fondo) !important;
+  }
+
+  .shadow-blue-200,
+  .shadow-blue-100,
+  .shadow-green-100 {
+    --tw-shadow-color: color-mix(in srgb, var(--color-primario) 30%, transparent) !important;
+  }
+}

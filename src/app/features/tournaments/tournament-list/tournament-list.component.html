@@ -1,0 +1,82 @@
+<main class="max-w-7xl mx-auto p-8 space-y-10 bg-[var(--color-fondo)]">
+  <header
+    class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-[var(--color-borde)] pb-10"
+  >
+    <div class="space-y-3">
+      <h1 class="text-4xl font-black text-[var(--text-principal)] tracking-tighter uppercase">
+        Convocatorias Vigentes
+      </h1>
+      <p class="text-[var(--text-secundario)] font-medium max-w-2xl leading-relaxed">
+        Listado oficial de torneos de robótica gestionados por la plataforma. Seleccione una
+        competencia para revisar los lineamientos y proceder con la inscripción de su unidad.
+      </p>
+    </div>
+
+    <nav
+      class="flex bg-gray-100 p-1.5 rounded-[var(--radio-md)] w-full md:w-auto border border-gray-200"
+    >
+      <button
+        (click)="cambiarPestana('proximos')"
+        [ngClass]="
+          pestanaActiva === 'proximos'
+            ? 'bg-white text-[var(--color-primario)] shadow-sm'
+            : 'text-[var(--text-mutado)] hover:text-[var(--text-principal)]'
+        "
+        class="flex-1 md:px-8 py-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all"
+      >
+        Próximos
+      </button>
+      <button
+        (click)="cambiarPestana('en-curso')"
+        [ngClass]="
+          pestanaActiva === 'en-curso'
+            ? 'bg-white text-[var(--color-primario)] shadow-sm'
+            : 'text-[var(--text-mutado)] hover:text-[var(--text-principal)]'
+        "
+        class="flex-1 md:px-8 py-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all"
+      >
+        En curso
+      </button>
+      <button
+        (click)="cambiarPestana('historial')"
+        [ngClass]="
+          pestanaActiva === 'historial'
+            ? 'bg-white text-[var(--color-primario)] shadow-sm'
+            : 'text-[var(--text-mutado)] hover:text-[var(--text-principal)]'
+        "
+        class="flex-1 md:px-8 py-3 rounded-lg text-xs font-black uppercase tracking-widest transition-all"
+      >
+        Mi Historial
+      </button>
+    </nav>
+  </header>
+
+  <section
+    *ngIf="pestanaActiva === 'proximos'"
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in duration-500"
+  >
+    <app-tournament-card
+      *ngFor="let torneo of torneos"
+      [tournament]="torneo"
+      class="hover:translate-y-[-4px] transition-transform duration-300"
+    >
+    </app-tournament-card>
+  </section>
+
+  <section
+    *ngIf="pestanaActiva !== 'proximos'"
+    class="py-32 text-center bg-[var(--color-blanco)] rounded-[var(--radio-md)] border border-[var(--color-borde)] shadow-sm"
+  >
+    <p
+      class="text-[var(--color-primario)] font-mono text-xs font-black uppercase tracking-[0.2em] mb-4"
+    >
+      Status: No_Data_Found
+    </p>
+    <h3 class="text-xl font-bold text-[var(--text-principal)]">Sin registros disponibles</h3>
+    <p class="text-[var(--text-secundario)] text-sm mt-2 max-w-sm mx-auto">
+      No se han encontrado torneos bajo el filtro de
+      <span class="text-[var(--color-primario)] font-bold">{{ pestanaActiva }}</span> en este
+      momento.
+    </p>
+  </section>
+</main>

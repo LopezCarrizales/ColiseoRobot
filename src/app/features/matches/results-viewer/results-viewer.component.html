@@ -1,0 +1,91 @@
+<main class="max-w-7xl mx-auto p-8 space-y-12 bg-[var(--color-fondo)]">
+  <header class="border-l-4 border-[var(--color-primario)] pl-6 py-2">
+    <h1 class="text-4xl font-black text-[var(--text-principal)] tracking-tighter uppercase">
+      Tablero de Resultados Oficiales
+    </h1>
+    <p class="text-[var(--text-secundario)] font-medium mt-1">
+      Registro histórico de finales, puntajes y tiempos de competencia.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <article
+      *ngFor="let res of resultados"
+      class="bg-[var(--color-blanco)] border border-[var(--color-borde)] rounded-[var(--radio-md)] shadow-sm overflow-hidden flex flex-col"
+    >
+      <header class="p-6 border-b border-gray-50 bg-gray-50/50">
+        <div class="flex justify-between items-start mb-4">
+          <span
+            class="text-[var(--color-primario)] font-black text-xs uppercase tracking-widest bg-[var(--color-primario-light)] px-3 py-1 rounded"
+          >
+            {{ res.categoria }}
+          </span>
+          <span class="text-[var(--text-mutado)] font-mono text-[10px]">{{ res.id }}</span>
+        </div>
+        <h3 class="text-xl font-bold leading-tight">{{ res.nombre }}</h3>
+        <p class="text-xs font-bold text-[var(--text-secundario)] mt-1 uppercase tracking-tight">
+          {{ res.organizacion }}
+        </p>
+      </header>
+
+      <div
+        class="grid grid-cols-3 gap-4 px-6 py-4 bg-white border-b border-gray-100 text-[11px] font-bold text-[var(--text-mutado)] uppercase"
+      >
+        <div>
+          <p class="mb-1 text-[var(--color-primario)]">Ubicación</p>
+          <p class="text-[var(--text-principal)]">{{ res.lugar }}</p>
+        </div>
+        <div>
+          <p class="mb-1 text-[var(--color-primario)]">Instalaciones</p>
+          <p class="text-[var(--text-principal)]">{{ res.instalaciones }}</p>
+        </div>
+        <div>
+          <p class="mb-1 text-[var(--color-primario)]">Modalidad</p>
+          <p class="text-[var(--text-principal)]">{{ res.modalidad }}</p>
+        </div>
+      </div>
+
+      <div class="p-8 flex-1 flex flex-col justify-center bg-white">
+        <div class="flex items-center justify-between gap-8">
+          <div class="flex-1 text-center">
+            <p
+              class="text-[10px] font-black text-[var(--color-primario)] uppercase tracking-widest mb-2 italic"
+            >
+              Primer Lugar
+            </p>
+            <h4 class="text-2xl font-black text-[var(--text-principal)] truncate">
+              {{ res.ganador }}
+            </h4>
+            <p class="text-6xl font-black text-[var(--color-primario)] mt-2 tracking-tighter">
+              {{ res.puntajeGanador }}
+            </p>
+          </div>
+
+          <div class="h-16 w-px bg-gray-100 hidden sm:block"></div>
+
+          <div class="flex-1 text-center" *ngIf="res.finalista">
+            <p
+              class="text-[10px] font-black text-[var(--text-mutado)] uppercase tracking-widest mb-2"
+            >
+              Segundo Lugar
+            </p>
+            <h4 class="text-lg font-bold text-[var(--text-secundario)] truncate">
+              {{ res.finalista }}
+            </h4>
+            <p class="text-3xl font-black text-[var(--text-mutado)] mt-2">
+              {{ res.puntajeFinalista }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer
+        class="px-6 py-3 bg-gray-50 border-t border-gray-100 flex justify-between items-center"
+      >
+        <span class="text-[10px] font-bold text-[var(--text-mutado)] uppercase"
+          >Fecha de cierre: {{ res.fecha }}</span
+        >
+      </footer>
+    </article>
+  </div>
+</main>

@@ -1,0 +1,96 @@
+<div class="max-w-4xl mx-auto p-6 space-y-8">
+  <div class="bg-blue-600 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+    <div class="relative z-10">
+      <span class="text-xs font-black uppercase tracking-widest opacity-80"
+        >Confirmar Inscripción</span
+      >
+      <h2 class="text-3xl font-black mt-2">{{ torneoSeleccionado.nombre }}</h2>
+      <div class="flex flex-wrap gap-4 mt-4">
+        <span class="bg-white/20 px-3 py-1 rounded-lg text-sm font-bold inline-flex items-center gap-2">
+          <img src="assets/image-not-found.svg" alt="Icono de ubicacion" class="w-4 h-4 object-contain" />
+          {{ torneoSeleccionado.instalaciones }}
+        </span>
+        <span class="bg-white/20 px-3 py-1 rounded-lg text-sm font-bold inline-flex items-center gap-2">
+          <img src="assets/image-not-found.svg" alt="Icono de categoria" class="w-4 h-4 object-contain" />
+          Categoría: {{ torneoSeleccionado.categoria }}
+        </span>
+      </div>
+    </div>
+    <div class="absolute right-0 bottom-0 opacity-10 translate-y-4 p-2">
+      <img src="assets/image-not-found.svg" alt="Imagen no disponible" class="w-20 h-20 object-contain" />
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <h3 class="text-xl font-bold text-gray-900 px-2">Selecciona uno de tus robots registrados:</h3>
+
+    <div class="grid grid-cols-1 gap-4">
+      <div
+        *ngFor="let robot of misRobots"
+        (click)="esApto(robot) && seleccionarRobot(robot.id)"
+        class="group relative flex items-center justify-between p-6 rounded-2xl border-2 transition-all cursor-pointer"
+        [ngClass]="{
+          'border-blue-600 bg-blue-50': robotSeleccionadoId === robot.id,
+          'border-gray-100 bg-white hover:border-gray-200':
+            robotSeleccionadoId !== robot.id && esApto(robot),
+          'opacity-50 grayscale cursor-not-allowed border-gray-100 bg-gray-50': !esApto(robot),
+        }"
+      >
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+            <img src="assets/image-not-found.svg" alt="Imagen del robot" class="w-8 h-8 object-contain" />
+          </div>
+          <div>
+            <h4 class="font-bold text-gray-900">{{ robot.nombre }}</h4>
+            <p class="text-xs text-gray-500 font-medium">Categoría: {{ robot.categoria }}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <span
+            *ngIf="esApto(robot)"
+            class="text-[10px] font-black uppercase text-green-600 bg-green-100 px-2 py-1 rounded"
+            >Apto</span
+          >
+          <span
+            *ngIf="!esApto(robot)"
+            class="text-[10px] font-black uppercase text-red-600 bg-red-100 px-2 py-1 rounded"
+            >No apto para esta categoría</span
+          >
+
+          <div
+            class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors"
+            [ngClass]="
+              robotSeleccionadoId === robot.id ? 'border-blue-600 bg-blue-600' : 'border-gray-300'
+            "
+          >
+            <div
+              *ngIf="robotSeleccionadoId === robot.id"
+              class="w-2 h-2 bg-white rounded-full"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-gray-100"
+  >
+    <div class="text-sm text-gray-500 font-medium">
+      <p>
+        Al inscribirte, tu robot pasará a la fase de
+        <span class="text-blue-600 font-bold">Homologación</span>.
+      </p>
+    </div>
+    <div class="w-full md:w-64">
+      <app-ui-button
+        label="Confirmar Inscripción"
+        [disabled]="!robotSeleccionadoId || enviando"
+        [loading]="enviando"
+        (onClick)="confirmarInscripcion()"
+      >
+      </app-ui-button>
+    </div>
+  </div>
+</div>

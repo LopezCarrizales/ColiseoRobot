@@ -1,0 +1,129 @@
+<main class="max-w-4xl mx-auto p-8">
+  <header class="mb-10">
+    <h1 class="text-3xl font-black text-[var(--text-principal)] tracking-tighter uppercase">
+      Registro de Unidad Robótica
+    </h1>
+    <p class="text-[var(--text-secundario)] font-medium">
+      Ingrese las especificaciones técnicas para la homologación oficial.
+    </p>
+  </header>
+
+  <form [formGroup]="robotForm" (ngSubmit)="guardarRobot()" class="space-y-8">
+    <section
+      class="bg-white border border-[var(--color-borde)] p-8 rounded-[var(--radio-md)] shadow-sm"
+    >
+      <h2 class="text-xs font-black text-[var(--color-primario)] uppercase tracking-[0.2em] mb-6">
+        01. Identificación
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-[var(--text-secundario)] uppercase"
+            >Nombre del Robot</label
+          >
+          <input
+            formControlName="nombre"
+            type="text"
+            placeholder="Ej. Iron-Sumo"
+            class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[var(--color-primario)] outline-none transition-all font-bold"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-[var(--text-secundario)] uppercase">Categoría</label>
+          <select
+            formControlName="categoria"
+            class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[var(--color-primario)] outline-none transition-all font-bold bg-white"
+          >
+            <option value="Mini Sumo">Mini Sumo (10x10cm)</option>
+            <option value="Seguidor de Línea">Seguidor de Línea</option>
+            <option value="Laberinto">Laberinto</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-white border border-[var(--color-borde)] p-8 rounded-[var(--radio-md)] shadow-sm"
+    >
+      <h2 class="text-xs font-black text-[var(--color-primario)] uppercase tracking-[0.2em] mb-6">
+        02. Hardware y Materiales
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-[var(--text-secundario)] uppercase"
+            >Microcontrolador</label
+          >
+          <input
+            formControlName="microcontrolador"
+            type="text"
+            placeholder="Ej. Raspberry Pi Pico 2 W"
+            class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[var(--color-primario)] outline-none transition-all font-bold"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-[var(--text-secundario)] uppercase"
+            >Material Principal</label
+          >
+          <input
+            formControlName="material"
+            type="text"
+            placeholder="Ej. Aluminio 6061"
+            class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-[var(--color-primario)] outline-none transition-all font-bold"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-900 text-white p-8 rounded-[var(--radio-md)] shadow-xl">
+      <h2 class="text-xs font-black text-[var(--color-primario)] uppercase tracking-[0.2em] mb-6">
+        03. Especificaciones Críticas
+      </h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="flex flex-col gap-2">
+          <label class="text-[10px] font-bold text-gray-400 uppercase">Peso (g)</label>
+          <input
+            formControlName="peso"
+            type="number"
+            class="bg-gray-800 border-b-2 border-[var(--color-primario)] px-2 py-2 outline-none font-black text-xl text-white"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[10px] font-bold text-gray-400 uppercase">Largo (cm)</label>
+          <input
+            formControlName="largo"
+            type="number"
+            class="bg-gray-800 border-b-2 border-gray-600 px-2 py-2 outline-none font-black text-xl text-white focus:border-[var(--color-primario)]"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[10px] font-bold text-gray-400 uppercase">Ancho (cm)</label>
+          <input
+            formControlName="ancho"
+            type="number"
+            class="bg-gray-800 border-b-2 border-gray-600 px-2 py-2 outline-none font-black text-xl text-white focus:border-[var(--color-primario)]"
+          />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[10px] font-bold text-gray-400 uppercase">Alto (cm)</label>
+          <input
+            formControlName="alto"
+            type="number"
+            class="bg-gray-800 border-b-2 border-gray-600 px-2 py-2 outline-none font-black text-xl text-white focus:border-[var(--color-primario)]"
+          />
+        </div>
+      </div>
+      <p class="mt-6 text-[10px] text-gray-400 italic">
+        * Estas medidas serán verificadas físicamente antes de cada encuentro.
+      </p>
+    </section>
+
+    <div class="flex justify-end pt-4">
+      <div class="w-full md:w-64">
+        <app-ui-button
+          label="Finalizar Registro"
+          type="submit"
+          [disabled]="robotForm.invalid"
+        ></app-ui-button>
+      </div>
+    </div>
+  </form>
+</main>

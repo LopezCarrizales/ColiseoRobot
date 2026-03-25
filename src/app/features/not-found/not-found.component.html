@@ -1,0 +1,47 @@
+<main
+  class="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[var(--color-fondo)] px-6"
+>
+  <section
+    class="max-w-2xl w-full text-center border border-[var(--color-borde)] bg-[var(--color-blanco)] p-12 rounded-[var(--radio-md)] shadow-sm"
+  >
+    <header class="mb-8">
+      <h1 class="text-8xl font-black text-[var(--color-primario)] leading-none">404</h1>
+      <h2 class="text-2xl font-bold text-[var(--text-principal)] mt-4 uppercase tracking-tight">
+        Recurso no encontrado
+      </h2>
+    </header>
+
+    <div class="h-px bg-gray-100 w-24 mx-auto mb-8"></div>
+
+    <article class="text-[var(--text-secundario)] text-sm leading-relaxed mb-10 text-pretty">
+      La ruta solicitada no coincide con ningún segmento de enrutamiento configurado en la
+      aplicación. Es posible que el recurso haya sido movido permanentemente o que la dirección sea
+      incorrecta.
+    </article>
+
+    <div
+      class="bg-gray-50 rounded-lg p-4 mb-10 text-left border border-gray-100 font-mono text-[11px]"
+    >
+      <div class="flex flex-col gap-1">
+        <p>
+          <span class="text-[var(--text-mutado)]">STATUS:</span>
+          <span class="text-[var(--color-primario)]">NOT_FOUND</span>
+        </p>
+        <p><span class="text-[var(--text-mutado)]">CODE:</span> {{ errorCode }}</p>
+        <p><span class="text-[var(--text-mutado)]">TIMESTAMP:</span> {{ timestamp }}</p>
+      </div>
+    </div>
+
+    <footer class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="w-full sm:w-52">
+        <app-ui-button label="Volver al inicio" routerLink="/"> </app-ui-button>
+      </div>
+      <a
+        routerLink="/results"
+        class="text-xs font-bold text-[var(--text-secundario)] hover:text-[var(--color-primario)] transition-colors uppercase tracking-widest"
+      >
+        Ver resultados vigentes
+      </a>
+    </footer>
+  </section>
+</main>

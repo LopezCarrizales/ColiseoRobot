@@ -1,0 +1,86 @@
+<div class="min-h-screen w-full flex items-center justify-center bg-gray-50 p-4 py-12">
+  <div
+    class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden"
+  >
+    <div class="p-8 pb-4">
+      <h2 class="text-3xl font-black text-gray-900 tracking-tight">Crea tu cuenta</h2>
+      <p class="text-gray-500 text-sm mt-1 font-medium">
+        Únete a la comunidad de robótica de la Facultad de Ingeniería.
+      </p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="handleRegister()" class="p-8 pt-4 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <app-ui-input
+          label="Nombre(s)"
+          placeholder="Ej. Benjamín"
+          [control]="f.nombre"
+        ></app-ui-input>
+
+        <app-ui-input
+          label="Apellidos"
+          placeholder="Ej. López"
+          [control]="f.apellido"
+        ></app-ui-input>
+      </div>
+
+      <app-ui-input
+        label="Correo Electrónico"
+        type="email"
+        placeholder="aXXXXXX@alumnos.uaslp.mx"
+        [control]="f.email"
+        errorMessage="Ingresa un correo válido"
+      ></app-ui-input>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <app-ui-input
+          label="Contraseña"
+          type="password"
+          placeholder="••••••••"
+          [control]="f.password"
+          errorMessage="Mínimo 6 caracteres"
+        ></app-ui-input>
+
+        <app-ui-input
+          label="Confirmar Contraseña"
+          type="password"
+          placeholder="••••••••"
+          [control]="f.confirmPassword"
+        ></app-ui-input>
+      </div>
+
+      <div class="flex flex-col gap-2 py-2">
+        <label class="flex items-start space-x-3 cursor-pointer group">
+          <input
+            type="checkbox"
+            formControlName="acceptTerms"
+            class="mt-1 w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          />
+          <span class="text-sm text-gray-600 font-medium leading-tight">
+            He leído y acepto los
+            <a href="#" class="text-blue-600 font-bold hover:underline">términos de privacidad</a>.
+          </span>
+        </label>
+        <span
+          *ngIf="f.acceptTerms.invalid && f.acceptTerms.touched"
+          class="text-xs font-bold text-red-500 ml-7"
+        >
+          Debes aceptar los términos para registrarte.
+        </span>
+      </div>
+
+      <div class="pt-4">
+        <app-ui-button
+          label="Crear Cuenta de Miembro"
+          type="submit"
+          [loading]="isLoading"
+        ></app-ui-button>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 font-medium pt-2">
+        ¿Ya tienes una cuenta?
+        <a href="/login" class="text-blue-600 font-bold hover:underline">Inicia sesión</a>
+      </p>
+    </form>
+  </div>
+</div>

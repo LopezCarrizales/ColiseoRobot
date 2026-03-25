@@ -1,0 +1,122 @@
+<div class="flex min-h-screen bg-gray-50">
+  <aside class="w-64 bg-gray-900 text-white hidden md:block">
+    <div class="p-6">
+      <h1 class="text-xl font-black tracking-tighter">UNILAB ADMIN</h1>
+      <p class="text-[10px] text-gray-400 font-bold uppercase mt-1">Gestión Escalable</p>
+    </div>
+    <nav class="mt-6 space-y-1 px-4">
+      <a
+        href="#"
+        class="flex items-center gap-3 px-4 py-3 bg-blue-600 rounded-xl font-bold transition-all"
+      >
+        <img src="assets/image-not-found.svg" alt="Icono de usuarios" class="w-5 h-5 object-contain" />
+        Usuarios
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 rounded-xl font-medium text-gray-400 hover:text-white transition-all"
+      >
+        <img src="assets/image-not-found.svg" alt="Icono de torneos" class="w-5 h-5 object-contain" />
+        Torneos
+      </a>
+      <a
+        href="#"
+        class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 rounded-xl font-medium text-gray-400 hover:text-white transition-all"
+      >
+        <img
+          src="assets/image-not-found.svg"
+          alt="Icono de categorias"
+          class="w-5 h-5 object-contain"
+        />
+        Categorías
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-8">
+    <header class="flex justify-between items-center mb-8">
+      <div>
+        <h2 class="text-3xl font-black text-gray-900">Gestión de Usuarios</h2>
+        <p class="text-gray-500 font-medium">
+          Administra los roles y estados de los miembros y entidades.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <app-ui-button label="Exportar Reporte" variant="secondary" class="w-auto"></app-ui-button>
+        <app-ui-button label="Nueva Categoría" class="w-auto"></app-ui-button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+        <p class="text-gray-400 text-xs font-bold uppercase">Total Usuarios</p>
+        <p class="text-3xl font-black text-gray-900">{{ usuarios.length }}</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+        <p class="text-gray-400 text-xs font-bold uppercase">Categorías Activas</p>
+        <p class="text-3xl font-black text-blue-600">{{ categorias.length }}</p>
+      </div>
+      <div class="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+        <p class="text-gray-400 text-xs font-bold uppercase">Entidades Académicas</p>
+        <p class="text-3xl font-black text-orange-500">12</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="p-4 text-xs font-bold text-gray-400 uppercase">Usuario</th>
+            <th class="p-4 text-xs font-bold text-gray-400 uppercase">Entidad</th>
+            <th class="p-4 text-xs font-bold text-gray-400 uppercase">Rol</th>
+            <th class="p-4 text-xs font-bold text-gray-400 uppercase">Estado</th>
+            <th class="p-4 text-xs font-bold text-gray-400 uppercase text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          <tr *ngFor="let user of usuarios" class="hover:bg-gray-50/50 transition-colors">
+            <td class="p-4">
+              <div class="flex flex-col">
+                <span class="font-bold text-gray-900">{{ user.nombre }}</span>
+                <span class="text-xs text-gray-500">{{ user.correo }}</span>
+              </div>
+            </td>
+            <td class="p-4 text-sm text-gray-600 font-medium">{{ user.entidad }}</td>
+            <td class="p-4">
+              <span
+                class="px-2 py-1 rounded-md text-[10px] font-black uppercase"
+                [ngClass]="
+                  user.rol === 'Administrador'
+                    ? 'bg-purple-100 text-purple-700'
+                    : 'bg-blue-100 text-blue-700'
+                "
+              >
+                {{ user.rol }}
+              </span>
+            </td>
+            <td class="p-4">
+              <span
+                class="inline-flex items-center gap-1.5 text-sm font-bold"
+                [ngClass]="user.estado === 'Activo' ? 'text-green-600' : 'text-red-400'"
+              >
+                <span
+                  class="w-2 h-2 rounded-full"
+                  [ngClass]="user.estado === 'Activo' ? 'bg-green-600' : 'bg-red-400'"
+                ></span>
+                {{ user.estado }}
+              </span>
+            </td>
+            <td class="p-4 text-right">
+              <button
+                (click)="toggleUserStatus(user.id)"
+                class="text-xs font-bold text-blue-600 hover:underline"
+              >
+                {{ user.estado === 'Activo' ? 'Desactivar' : 'Activar' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
